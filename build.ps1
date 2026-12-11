@@ -10,6 +10,7 @@ param(
 	$Distributions = @(
 		'resolute-chiseled'
 		'noble-chiseled'
+		'azurelinux4.0-distroless'
 		'azurelinux3.0-distroless'
 	),
 	#Map the architectures to the release nomenclature we use.
