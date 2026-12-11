@@ -334,6 +334,14 @@ foreach ($release in $pwshReleases) {
 			Write-Verbose "🔨❌ Skipping version $version for distribution $distribution because resolute isn't supported below .NET 10"
 			continue
 		}
+		if ($distribution -eq 'azurelinux4.0-distroless' -and $version -lt '7.6.0') {
+			Write-Verbose "🔨❌ Skipping version $version for distribution $distribution because resolute isn't supported below .NET 10"
+			continue
+		}
+		if ($distribution -eq 'azurelinux4.0-distroless' -and $version -lt '7.8.0-0' -and $version.PreReleaseLabel) {
+			Write-Verbose "🔨❌ Skipping preview version $version for distribution $distribution because a matching azure linux preview is not available"
+			continue
+		}
 		if ($version -gt '7.7.0-0' -and $distribution -eq 'noble-chiseled') {
 			Write-Verbose "🔨❌ Skipping version $version for distribution $distribution because it isn't supported in .NET 11+"
 			continue
